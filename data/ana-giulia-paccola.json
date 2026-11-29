@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-11-29T17:03:44-03:00",
+    "geradoEm":  "2026-11-29T17:06:02-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -14684,6 +14684,15 @@
                            "tipo":  "Agendada",
                            "historico":  [
                                              {
+                                                 "start":  "2026-11-29T17:00:14",
+                                                 "end":  "2026-11-29T17:05:31",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  317,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
+                                             {
                                                  "start":  "2026-11-28T17:00:02",
                                                  "end":  "2026-11-28T17:03:36",
                                                  "status":  "OK",
@@ -15201,15 +15210,6 @@
                                                  "end":  "2026-10-09T17:04:34",
                                                  "status":  "OK",
                                                  "duracaoSeg":  272,
-                                                 "urls":  [
-
-                                                          ]
-                                             },
-                                             {
-                                                 "start":  "2026-10-08T17:06:19",
-                                                 "end":  "2026-10-08T17:10:01",
-                                                 "status":  "OK",
-                                                 "duracaoSeg":  222,
                                                  "urls":  [
 
                                                           ]
@@ -15232,6 +15232,15 @@
                            "tipo":  "Agendada",
                            "historico":  [
                                              {
+                                                 "start":  "2026-11-29T17:00:14",
+                                                 "end":  "2026-11-29T17:05:31",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  317,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
+                                             {
                                                  "start":  "2026-11-28T17:00:02",
                                                  "end":  "2026-11-28T17:03:36",
                                                  "status":  "OK",
@@ -15749,15 +15758,6 @@
                                                  "end":  "2026-10-09T17:04:34",
                                                  "status":  "OK",
                                                  "duracaoSeg":  272,
-                                                 "urls":  [
-
-                                                          ]
-                                             },
-                                             {
-                                                 "start":  "2026-10-08T17:06:19",
-                                                 "end":  "2026-10-08T17:10:01",
-                                                 "status":  "OK",
-                                                 "duracaoSeg":  222,
                                                  "urls":  [
 
                                                           ]
