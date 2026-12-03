@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-03T09:00:51-03:00",
+    "geradoEm":  "2026-12-03T12:00:24-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -870,6 +870,18 @@
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-03T11:51:34",
+                                                 "end":  "2026-12-03T11:53:49",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  135,
+                                                 "urls":  [
+                                                              {
+                                                                  "url":  "https://docs.google.com/spreadsheets/d/145_r0ku3FuvDeJ12FM0jP1Ho3mqmNBxXXEjKea1LjUc/edit",
+                                                                  "tipo":  "sheet"
+                                                              }
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-02T15:30:11",
                                                  "end":  "2026-12-02T15:34:11",
@@ -3560,14 +3572,23 @@
                                           ],
                            "descricao":  "Coleta as metricas do Instagram e publica o snapshot no GitHub Pages (diario 11h, recupera se PC estava desligado, roda na bateria).",
                            "agendamento":  "Diariamente as 11:00",
-                           "proximaExecucao":  "2026-12-03T11:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-02T13:52:52",
+                           "proximaExecucao":  "2026-12-04T11:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-03T11:00:00",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-03T11:00:04",
+                                                 "end":  "2026-12-03T11:01:47",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  103,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-02T15:31:13",
                                                  "end":  "2026-12-02T15:31:13",
@@ -5151,6 +5172,15 @@
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-03T11:00:04",
+                                                 "end":  "2026-12-03T11:01:47",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  103,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-02T15:31:13",
                                                  "end":  "2026-12-02T15:31:13",
@@ -8467,8 +8497,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-03T09:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-03T08:50:50",
+                           "proximaExecucao":  "2026-12-03T12:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-03T11:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -8477,9 +8507,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-03T08:42:32",
-                                                 "end":  "2026-12-03T08:50:01",
+                                                 "end":  "2026-12-03T11:50:01",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  449,
+                                                 "duracaoSeg":  11249,
                                                  "urls":  [
 
                                                           ]
