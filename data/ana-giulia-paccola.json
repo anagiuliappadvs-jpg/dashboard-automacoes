@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-03T21:00:54-03:00",
+    "geradoEm":  "2026-12-04T08:47:02-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -7176,14 +7176,23 @@
                                           ],
                            "descricao":  "Recuperacao automatica do Relatorio Diario SDR: toda manha (08:40) confere os ultimos dias uteis e recria/sobe qualquer relatorio das 17h que tenha falhado (rede, upload, etc.). Pula fins de semana. Ver guardiao_sdr.py.",
                            "agendamento":  "Diariamente as 08:40",
-                           "proximaExecucao":  "2026-12-04T08:40:40",
-                           "ultimaExecucaoWindows":  "2026-12-03T08:40:40",
+                           "proximaExecucao":  "2026-12-05T08:40:40",
+                           "ultimaExecucaoWindows":  "2026-12-04T08:42:42",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-04T08:43:09",
+                                                 "end":  "2026-12-04T08:43:09",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  0,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-03T08:40:14",
                                                  "end":  "2026-12-03T08:40:14",
@@ -8509,14 +8518,23 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-03T21:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-03T20:50:50",
+                           "proximaExecucao":  "2026-12-04T08:50:50",
+                           "ultimaExecucaoWindows":  "2026-12-04T08:45:45",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-04T08:45:38",
+                                                 "end":  "2026-12-04T08:45:38",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  0,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-03T15:20:02",
                                                  "end":  "2026-12-03T20:50:00",
