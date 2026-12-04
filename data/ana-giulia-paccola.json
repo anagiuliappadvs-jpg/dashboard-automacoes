@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-04T11:00:39-03:00",
+    "geradoEm":  "2026-12-04T12:00:26-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -25,9 +25,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-04T10:49:33",
-                                                 "end":  "2026-12-04T10:53:47",
+                                                 "end":  "2026-12-04T11:47:55",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  254,
+                                                 "duracaoSeg":  3502,
                                                  "urls":  [
                                                               {
                                                                   "url":  "https://docs.google.com/presentation/d/16nrZZPt-kHTrYPqEhvbPLFFEKuX16143wQWuz-g5_Og/edit",
@@ -35,6 +35,22 @@
                                                               },
                                                               {
                                                                   "url":  "https://trello.com/c/4AbyLXeu",
+                                                                  "tipo":  "trello"
+                                                              },
+                                                              {
+                                                                  "url":  "https://docs.google.com/presentation/d/1NwPWC9lZSWqK5cgus9WVaKcwTL6N6pWKAMil5Ll-Zk0/edit",
+                                                                  "tipo":  "link"
+                                                              },
+                                                              {
+                                                                  "url":  "https://trello.com/c/vA6QtoEc",
+                                                                  "tipo":  "trello"
+                                                              },
+                                                              {
+                                                                  "url":  "https://docs.google.com/presentation/d/1JivVX7uXizObfIhqrdHGR4JEpdjjlwz1Ckmbi6icIoI/edit",
+                                                                  "tipo":  "link"
+                                                              },
+                                                              {
+                                                                  "url":  "https://trello.com/c/vlbToYAs",
                                                                   "tipo":  "trello"
                                                               }
                                                           ]
@@ -3602,17 +3618,17 @@
                            "agendamento":  "Diariamente as 11:00",
                            "proximaExecucao":  "2026-12-05T11:00:00",
                            "ultimaExecucaoWindows":  "2026-12-04T11:00:00",
-                           "ultimoResultadoCodigo":  267009,
-                           "ultimoResultadoTexto":  "Em execucao",
+                           "ultimoResultadoCodigo":  0,
+                           "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
                                              {
                                                  "start":  "2026-12-04T11:00:05",
-                                                 "end":  "2026-12-04T11:00:05",
-                                                 "status":  "Indeterminado",
-                                                 "duracaoSeg":  0,
+                                                 "end":  "2026-12-04T11:01:48",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  103,
                                                  "urls":  [
 
                                                           ]
@@ -5211,9 +5227,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-04T11:00:05",
-                                                 "end":  "2026-12-04T11:00:05",
-                                                 "status":  "Indeterminado",
-                                                 "duracaoSeg":  0,
+                                                 "end":  "2026-12-04T11:01:48",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  103,
                                                  "urls":  [
 
                                                           ]
@@ -8552,8 +8568,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-04T11:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-04T10:50:50",
+                           "proximaExecucao":  "2026-12-04T12:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-04T11:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -8562,9 +8578,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-04T08:45:38",
-                                                 "end":  "2026-12-04T10:50:01",
+                                                 "end":  "2026-12-04T11:50:01",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  7463,
+                                                 "duracaoSeg":  11063,
                                                  "urls":  [
 
                                                           ]
