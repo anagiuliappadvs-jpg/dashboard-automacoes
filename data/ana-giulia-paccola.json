@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-07T08:21:05-03:00",
+    "geradoEm":  "2026-12-07T09:01:25-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -3372,14 +3372,23 @@
                                           ],
                            "descricao":  null,
                            "agendamento":  "Seg as 08:30",
-                           "proximaExecucao":  "2026-12-07T08:30:30",
-                           "ultimaExecucaoWindows":  "2026-11-30T08:30:30",
-                           "ultimoResultadoCodigo":  0,
-                           "ultimoResultadoTexto":  "Sucesso",
+                           "proximaExecucao":  "2026-12-14T08:30:30",
+                           "ultimaExecucaoWindows":  "2026-12-07T08:30:30",
+                           "ultimoResultadoCodigo":  4294967295,
+                           "ultimoResultadoTexto":  "Codigo 4294967295",
                            "runsPerdidos":  0,
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-07T08:30:01",
+                                                 "end":  "2026-12-07T08:59:43",
+                                                 "status":  "Indeterminado",
+                                                 "duracaoSeg":  1782,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-11-30T08:30:01",
                                                  "end":  "2026-11-30T08:39:50",
@@ -7314,14 +7323,23 @@
                                           ],
                            "descricao":  "Recuperacao automatica do Relatorio Diario SDR: toda manha (08:40) confere os ultimos dias uteis e recria/sobe qualquer relatorio das 17h que tenha falhado (rede, upload, etc.). Pula fins de semana. Ver guardiao_sdr.py.",
                            "agendamento":  "Diariamente as 08:40",
-                           "proximaExecucao":  "2026-12-07T08:40:40",
-                           "ultimaExecucaoWindows":  "2026-12-06T08:40:40",
+                           "proximaExecucao":  "2026-12-08T08:40:40",
+                           "ultimaExecucaoWindows":  "2026-12-07T08:40:40",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-07T08:40:02",
+                                                 "end":  "2026-12-07T08:40:02",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  0,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-06T08:40:02",
                                                  "end":  "2026-12-06T08:40:02",
@@ -8508,14 +8526,23 @@
                                           ],
                            "descricao":  "Atualiza o status da Planilha de KPI a partir dos Painéis do Kommo (Closer/Financeiro/Operacional/SDR). Roda 1x por semana, segunda às 08:30 (antes do relatório comercial das 09:00). Também preenche a coluna Campanha e regenera as abas ANÁLISE e BASE.",
                            "agendamento":  "Seg as 08:30",
-                           "proximaExecucao":  "2026-12-07T08:30:30",
-                           "ultimaExecucaoWindows":  "2026-11-30T08:30:30",
-                           "ultimoResultadoCodigo":  1,
-                           "ultimoResultadoTexto":  "Erro (script saiu com exit 1)",
+                           "proximaExecucao":  "2026-12-14T08:30:30",
+                           "ultimaExecucaoWindows":  "2026-12-07T08:30:30",
+                           "ultimoResultadoCodigo":  267009,
+                           "ultimoResultadoTexto":  "Em execucao",
                            "runsPerdidos":  0,
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-07T08:30:11",
+                                                 "end":  "2026-12-07T08:56:23",
+                                                 "status":  "Indeterminado",
+                                                 "duracaoSeg":  1572,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-11-30T08:30:28",
                                                  "end":  "2026-11-30T09:16:24",
@@ -8897,8 +8924,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-07T08:50:50",
-                           "ultimaExecucaoWindows":  "2026-12-07T08:20:20",
+                           "proximaExecucao":  "2026-12-07T09:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-07T08:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -8907,9 +8934,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-07T08:19:39",
-                                                 "end":  "2026-12-07T08:20:04",
+                                                 "end":  "2026-12-07T08:50:07",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  25,
+                                                 "duracaoSeg":  1828,
                                                  "urls":  [
 
                                                           ]
@@ -13832,10 +13859,10 @@
                                           ],
                            "descricao":  "Relatorio semanal Kommo - segundas 09:00 BRT (janela domingo 00:00 -\u003e execucao)",
                            "agendamento":  "Seg as 09:00",
-                           "proximaExecucao":  "2026-12-07T09:00:00",
-                           "ultimaExecucaoWindows":  "2026-11-30T09:00:00",
-                           "ultimoResultadoCodigo":  0,
-                           "ultimoResultadoTexto":  "Sucesso",
+                           "proximaExecucao":  "2026-12-14T09:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-07T09:00:00",
+                           "ultimoResultadoCodigo":  267009,
+                           "ultimoResultadoTexto":  "Em execucao",
                            "runsPerdidos":  0,
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
@@ -15463,14 +15490,26 @@
                                           ],
                            "descricao":  "Relatorio mensal do tempo de reuniao-\u003efechamento e fechamento-\u003epagamento por vendedor (Julia, Felipe, Lindsey). Roda diariamente 09:00 mas so executa de verdade no 5o dia util do mes, gerando o relatorio do mes anterior. Publica Doc em Drive \u003e Gestao \u003e Relatorios semanais \u003e Comercial.",
                            "agendamento":  "Diariamente as 09:00",
-                           "proximaExecucao":  "2026-12-07T09:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-06T15:32:32",
+                           "proximaExecucao":  "2026-12-08T09:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-07T09:00:00",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-07T09:00:37",
+                                                 "end":  "2026-12-07T09:00:48",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  11,
+                                                 "urls":  [
+                                                              {
+                                                                  "url":  "https://docs.google.com/document/d/1BzMGn9Tios1ryL9rGKaJvnsmIidCOTdO7S5Cx1tHfzw/edit?usp=drivesdk",
+                                                                  "tipo":  "doc"
+                                                              }
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-11-06T09:00:51",
                                                  "end":  "2026-11-06T09:01:03",
