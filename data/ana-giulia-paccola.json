@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-07T16:00:31-03:00",
+    "geradoEm":  "2026-12-07T17:01:01-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -15,14 +15,30 @@
                                           ],
                            "descricao":  "Monta a apresentação da reunião de terça (Comercial + Administrativo + Financeiro) e sobe pro Drive como Google Slides. Roda segunda 16:30, depois do Relatório Financeiro das 16:00. Lê KPI, CRM, Controle de Contratos, Relatório Leads Kommo, o log do financeiro e o Dashboard de RH — janela sempre segunda a domingo da semana anterior.",
                            "agendamento":  "Seg as 16:30",
-                           "proximaExecucao":  "2026-12-07T16:30:30",
-                           "ultimaExecucaoWindows":  "2026-11-30T16:30:30",
+                           "proximaExecucao":  "2026-12-14T16:30:30",
+                           "ultimaExecucaoWindows":  "2026-12-07T16:30:30",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-07T16:30:17",
+                                                 "end":  "2026-12-07T16:34:45",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  268,
+                                                 "urls":  [
+                                                              {
+                                                                  "url":  "https://docs.google.com/presentation/d/1ymIQ4UDn5jahgx-Nd9ecrogHRnH2Uuyp2cb_LwasXR0/edit",
+                                                                  "tipo":  "link"
+                                                              },
+                                                              {
+                                                                  "url":  "https://trello.com/c/x7JiuGlI",
+                                                                  "tipo":  "trello"
+                                                              }
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-04T13:01:18",
                                                  "end":  "2026-12-04T13:13:00",
@@ -8315,10 +8331,10 @@
                                           ],
                            "descricao":  null,
                            "agendamento":  "Diariamente as 17:00",
-                           "proximaExecucao":  "2026-12-07T17:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-06T17:00:00",
-                           "ultimoResultadoCodigo":  0,
-                           "ultimoResultadoTexto":  "Sucesso",
+                           "proximaExecucao":  "2026-12-08T17:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-07T17:00:00",
+                           "ultimoResultadoCodigo":  267009,
+                           "ultimoResultadoTexto":  "Em execucao",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
@@ -8954,8 +8970,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-07T16:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-07T15:50:50",
+                           "proximaExecucao":  "2026-12-07T17:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-07T16:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -8964,9 +8980,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-07T14:20:02",
-                                                 "end":  "2026-12-07T15:50:00",
+                                                 "end":  "2026-12-07T16:50:00",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  5398,
+                                                 "duracaoSeg":  8998,
                                                  "urls":  [
 
                                                           ]
@@ -14378,19 +14394,26 @@
                            "agendamento":  "Seg as 16:00",
                            "proximaExecucao":  "2026-12-14T16:00:00",
                            "ultimaExecucaoWindows":  "2026-12-07T16:00:00",
-                           "ultimoResultadoCodigo":  267009,
-                           "ultimoResultadoTexto":  "Em execucao",
+                           "ultimoResultadoCodigo":  0,
+                           "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
                                              {
                                                  "start":  "2026-12-07T16:00:16",
-                                                 "end":  "2026-12-07T16:00:19",
-                                                 "status":  "Indeterminado",
-                                                 "duracaoSeg":  3,
+                                                 "end":  "2026-12-07T16:01:25",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  69,
                                                  "urls":  [
-
+                                                              {
+                                                                  "url":  "https://docs.google.com/document/d/1vwllZmcb4Ze7O9G1_VspP8a3L8XLad34lW53k4qwxhE/edit?usp=drivesdk",
+                                                                  "tipo":  "doc"
+                                                              },
+                                                              {
+                                                                  "url":  "https://trello.com/c/bJ4HTiu1",
+                                                                  "tipo":  "trello"
+                                                              }
                                                           ]
                                              },
                                              {
@@ -15673,10 +15696,10 @@
                                           ],
                            "descricao":  "Gera o Relatorio Diario de Leads (Kommo), envia para a pasta SDR do Drive e atualiza o dashboard. Diario 17h BRT.",
                            "agendamento":  "Diariamente as 17:00",
-                           "proximaExecucao":  "2026-12-07T17:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-06T17:00:00",
-                           "ultimoResultadoCodigo":  0,
-                           "ultimoResultadoTexto":  "Sucesso",
+                           "proximaExecucao":  "2026-12-08T17:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-07T17:00:00",
+                           "ultimoResultadoCodigo":  267009,
+                           "ultimoResultadoTexto":  "Em execucao",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
