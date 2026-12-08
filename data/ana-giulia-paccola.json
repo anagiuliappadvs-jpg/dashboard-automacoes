@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-07T17:05:15-03:00",
+    "geradoEm":  "2026-12-08T08:23:55-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -8333,8 +8333,8 @@
                            "agendamento":  "Diariamente as 17:00",
                            "proximaExecucao":  "2026-12-08T17:00:00",
                            "ultimaExecucaoWindows":  "2026-12-07T17:00:00",
-                           "ultimoResultadoCodigo":  267009,
-                           "ultimoResultadoTexto":  "Em execucao",
+                           "ultimoResultadoCodigo":  0,
+                           "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
@@ -8970,8 +8970,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-07T17:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-07T16:50:50",
+                           "proximaExecucao":  "2026-12-08T08:50:50",
+                           "ultimaExecucaoWindows":  "2026-12-08T08:21:21",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -8979,10 +8979,19 @@
                            "tipo":  "Agendada",
                            "historico":  [
                                              {
-                                                 "start":  "2026-12-07T14:20:02",
-                                                 "end":  "2026-12-07T16:50:00",
+                                                 "start":  "2026-12-08T08:21:52",
+                                                 "end":  "2026-12-08T08:21:52",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  8998,
+                                                 "duracaoSeg":  0,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
+                                             {
+                                                 "start":  "2026-12-07T14:20:02",
+                                                 "end":  "2026-12-07T17:20:00",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  10798,
                                                  "urls":  [
 
                                                           ]
@@ -15698,8 +15707,8 @@
                            "agendamento":  "Diariamente as 17:00",
                            "proximaExecucao":  "2026-12-08T17:00:00",
                            "ultimaExecucaoWindows":  "2026-12-07T17:00:00",
-                           "ultimoResultadoCodigo":  267009,
-                           "ultimoResultadoTexto":  "Em execucao",
+                           "ultimoResultadoCodigo":  0,
+                           "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
@@ -16244,8 +16253,8 @@
                                           ],
                            "descricao":  "Teste: acrescenta o dia na planilha TESTE ID NOVO (hashtag do cartão x tag). Não altera o relatório oficial. Parar: desativar esta tarefa.",
                            "agendamento":  "Diariamente as 17:10",
-                           "proximaExecucao":  "2026-12-07T17:10:10",
-                           "ultimaExecucaoWindows":  "2026-12-06T17:10:10",
+                           "proximaExecucao":  "2026-12-08T17:10:10",
+                           "ultimaExecucaoWindows":  "2026-12-07T17:10:10",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
