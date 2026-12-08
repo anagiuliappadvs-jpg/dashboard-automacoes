@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-08T13:00:30-03:00",
+    "geradoEm":  "2026-12-08T14:00:50-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -23,6 +23,46 @@
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-08T13:08:35",
+                                                 "end":  "2026-12-08T13:57:40",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  2945,
+                                                 "urls":  [
+                                                              {
+                                                                  "url":  "https://docs.google.com/presentation/d/1bzRSWhqHdLrnfPOV0MG0VIL7j24a1MvS0Ckqjwv1CZ0/edit",
+                                                                  "tipo":  "link"
+                                                              },
+                                                              {
+                                                                  "url":  "https://trello.com/c/WpJ3ZJtC",
+                                                                  "tipo":  "trello"
+                                                              },
+                                                              {
+                                                                  "url":  "https://docs.google.com/presentation/d/17Y2xpwQZOtYbu74B65a84ZRVHItYPUK2CAIQOoXmSWE/edit",
+                                                                  "tipo":  "link"
+                                                              },
+                                                              {
+                                                                  "url":  "https://trello.com/c/rRSEay9Y",
+                                                                  "tipo":  "trello"
+                                                              },
+                                                              {
+                                                                  "url":  "https://docs.google.com/presentation/d/1gDDQmx6mnjI425ILq8ex3WSCcY5OTdWjYKL0Npu4mr4/edit",
+                                                                  "tipo":  "link"
+                                                              },
+                                                              {
+                                                                  "url":  "https://trello.com/c/gjCZNTFL",
+                                                                  "tipo":  "trello"
+                                                              },
+                                                              {
+                                                                  "url":  "https://docs.google.com/presentation/d/1vS1LT4cgqgT6LnJhZ4JJGD4IPsYdkJ71BVbY-yLlEFc/edit",
+                                                                  "tipo":  "link"
+                                                              },
+                                                              {
+                                                                  "url":  "https://trello.com/c/Jcy3DLVn",
+                                                                  "tipo":  "trello"
+                                                              }
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-08T11:34:43",
                                                  "end":  "2026-12-08T11:36:47",
@@ -9013,8 +9053,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-08T13:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-08T12:50:50",
+                           "proximaExecucao":  "2026-12-08T14:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-08T13:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -9022,10 +9062,19 @@
                            "tipo":  "Agendada",
                            "historico":  [
                                              {
-                                                 "start":  "2026-12-08T10:20:02",
-                                                 "end":  "2026-12-08T12:50:00",
+                                                 "start":  "2026-12-08T13:50:01",
+                                                 "end":  "2026-12-08T13:50:01",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  8998,
+                                                 "duracaoSeg":  0,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
+                                             {
+                                                 "start":  "2026-12-08T10:20:02",
+                                                 "end":  "2026-12-08T13:20:00",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  10798,
                                                  "urls":  [
 
                                                           ]
