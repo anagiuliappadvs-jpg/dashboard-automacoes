@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-09T08:00:26-03:00",
+    "geradoEm":  "2026-12-09T09:00:40-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -7464,14 +7464,23 @@
                                           ],
                            "descricao":  "Recuperacao automatica do Relatorio Diario SDR: toda manha (08:40) confere os ultimos dias uteis e recria/sobe qualquer relatorio das 17h que tenha falhado (rede, upload, etc.). Pula fins de semana. Ver guardiao_sdr.py.",
                            "agendamento":  "Diariamente as 08:40",
-                           "proximaExecucao":  "2026-12-09T08:40:40",
-                           "ultimaExecucaoWindows":  "2026-12-08T08:40:40",
+                           "proximaExecucao":  "2026-12-10T08:40:40",
+                           "ultimaExecucaoWindows":  "2026-12-09T08:40:40",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-09T08:40:04",
+                                                 "end":  "2026-12-09T08:40:04",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  0,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-08T08:40:02",
                                                  "end":  "2026-12-08T08:40:02",
@@ -9074,8 +9083,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-09T08:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-09T07:50:50",
+                           "proximaExecucao":  "2026-12-09T09:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-09T08:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -9084,9 +9093,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-08T17:50:01",
-                                                 "end":  "2026-12-09T07:50:01",
+                                                 "end":  "2026-12-09T08:50:01",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  50400,
+                                                 "duracaoSeg":  54000,
                                                  "urls":  [
 
                                                           ]
@@ -15744,8 +15753,8 @@
                                           ],
                            "descricao":  "Relatorio mensal do tempo de reuniao-\u003efechamento e fechamento-\u003epagamento por vendedor (Julia, Felipe, Lindsey). Roda diariamente 09:00 mas so executa de verdade no 5o dia util do mes, gerando o relatorio do mes anterior. Publica Doc em Drive \u003e Gestao \u003e Relatorios semanais \u003e Comercial.",
                            "agendamento":  "Diariamente as 09:00",
-                           "proximaExecucao":  "2026-12-09T09:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-08T09:00:00",
+                           "proximaExecucao":  "2026-12-10T09:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-09T09:00:00",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
