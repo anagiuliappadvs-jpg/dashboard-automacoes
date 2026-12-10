@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-10T09:01:01-03:00",
+    "geradoEm":  "2026-12-10T10:08:55-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -8483,10 +8483,10 @@
                                           ],
                            "descricao":  null,
                            "agendamento":  "Diariamente as 10:00",
-                           "proximaExecucao":  "2026-12-10T10:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-09T10:00:00",
-                           "ultimoResultadoCodigo":  0,
-                           "ultimoResultadoTexto":  "Sucesso",
+                           "proximaExecucao":  "2026-12-11T10:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-10T10:01:01",
+                           "ultimoResultadoCodigo":  3221225786,
+                           "ultimoResultadoTexto":  "Codigo 3221225786",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
@@ -9122,8 +9122,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-10T09:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-10T08:50:50",
+                           "proximaExecucao":  "2026-12-10T10:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-10T09:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -9132,9 +9132,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-10T08:50:01",
-                                                 "end":  "2026-12-10T08:50:01",
+                                                 "end":  "2026-12-10T09:50:01",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  0,
+                                                 "duracaoSeg":  3600,
                                                  "urls":  [
 
                                                           ]
