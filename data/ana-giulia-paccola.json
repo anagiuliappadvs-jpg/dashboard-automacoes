@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-14T15:13:39-03:00",
+    "geradoEm":  "2026-12-14T16:02:45-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -982,14 +982,26 @@
                                           ],
                            "descricao":  null,
                            "agendamento":  "Diariamente as 15:30",
-                           "proximaExecucao":  "2026-12-14T15:30:30",
-                           "ultimaExecucaoWindows":  "2026-12-14T08:39:39",
+                           "proximaExecucao":  "2026-12-15T15:30:30",
+                           "ultimaExecucaoWindows":  "2026-12-14T15:30:30",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-14T15:30:01",
+                                                 "end":  "2026-12-14T15:34:21",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  260,
+                                                 "urls":  [
+                                                              {
+                                                                  "url":  "https://docs.google.com/spreadsheets/d/145_r0ku3FuvDeJ12FM0jP1Ho3mqmNBxXXEjKea1LjUc/edit",
+                                                                  "tipo":  "sheet"
+                                                              }
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-14T08:39:21",
                                                  "end":  "2026-12-14T08:45:36",
@@ -9516,8 +9528,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-14T15:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-14T15:08:08",
+                           "proximaExecucao":  "2026-12-14T16:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-14T15:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -9526,9 +9538,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-14T11:50:05",
-                                                 "end":  "2026-12-14T15:08:32",
+                                                 "end":  "2026-12-14T15:50:01",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  11907,
+                                                 "duracaoSeg":  14396,
                                                  "urls":  [
 
                                                           ]
@@ -15125,14 +15137,30 @@
                                           ],
                            "descricao":  "Roda toda segunda 09:30 gerando relatorio financeiro semanal",
                            "agendamento":  "Seg as 16:00",
-                           "proximaExecucao":  "2026-12-14T16:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-07T16:00:00",
+                           "proximaExecucao":  "2026-12-21T16:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-14T16:00:00",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-14T16:00:31",
+                                                 "end":  "2026-12-14T16:02:20",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  109,
+                                                 "urls":  [
+                                                              {
+                                                                  "url":  "https://docs.google.com/document/d/1x5oNG39sk0Bt_ETSnGCnJ6WZSwjgIYXa4sodBg4xfQg/edit?usp=drivesdk",
+                                                                  "tipo":  "doc"
+                                                              },
+                                                              {
+                                                                  "url":  "https://trello.com/c/2RMJfkMG",
+                                                                  "tipo":  "trello"
+                                                              }
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-07T16:00:16",
                                                  "end":  "2026-12-07T16:01:25",
