@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-14T16:02:45-03:00",
+    "geradoEm":  "2026-12-14T17:01:05-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -15,14 +15,30 @@
                                           ],
                            "descricao":  "Monta a apresentação da reunião de terça (Comercial + Administrativo + Financeiro) e sobe pro Drive como Google Slides. Roda segunda 16:30, depois do Relatório Financeiro das 16:00. Lê KPI, CRM, Controle de Contratos, Relatório Leads Kommo, o log do financeiro e o Dashboard de RH — janela sempre segunda a domingo da semana anterior.",
                            "agendamento":  "Seg as 16:30",
-                           "proximaExecucao":  "2026-12-14T16:30:30",
-                           "ultimaExecucaoWindows":  "2026-12-07T16:30:30",
+                           "proximaExecucao":  "2026-12-21T16:30:30",
+                           "ultimaExecucaoWindows":  "2026-12-14T16:30:30",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-14T16:30:26",
+                                                 "end":  "2026-12-14T16:34:44",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  258,
+                                                 "urls":  [
+                                                              {
+                                                                  "url":  "https://docs.google.com/presentation/d/114LaTggyWrqLpm9cHSoiiL92B9iWBr8VgE9NFouuJE0/edit",
+                                                                  "tipo":  "link"
+                                                              },
+                                                              {
+                                                                  "url":  "https://trello.com/c/PzJYr54o",
+                                                                  "tipo":  "trello"
+                                                              }
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-08T13:08:35",
                                                  "end":  "2026-12-08T13:57:40",
@@ -9528,8 +9544,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-14T16:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-14T15:50:50",
+                           "proximaExecucao":  "2026-12-14T17:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-14T16:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -9538,9 +9554,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-14T11:50:05",
-                                                 "end":  "2026-12-14T15:50:01",
+                                                 "end":  "2026-12-14T16:50:01",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  14396,
+                                                 "duracaoSeg":  17996,
                                                  "urls":  [
 
                                                           ]
@@ -16457,10 +16473,10 @@
                                           ],
                            "descricao":  "Gera o Relatorio Diario de Leads (Kommo), envia para a pasta SDR do Drive e atualiza o dashboard. Diario 17h BRT.",
                            "agendamento":  "Diariamente as 17:00",
-                           "proximaExecucao":  "2026-12-14T17:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-14T08:39:39",
-                           "ultimoResultadoCodigo":  0,
-                           "ultimoResultadoTexto":  "Sucesso",
+                           "proximaExecucao":  "2026-12-15T17:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-14T17:00:00",
+                           "ultimoResultadoCodigo":  267009,
+                           "ultimoResultadoTexto":  "Em execucao",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
