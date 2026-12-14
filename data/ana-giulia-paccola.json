@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-14T08:42:53-03:00",
+    "geradoEm":  "2026-12-14T08:46:04-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -992,11 +992,14 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-14T08:39:21",
-                                                 "end":  "2026-12-14T08:41:09",
-                                                 "status":  "Indeterminado",
-                                                 "duracaoSeg":  108,
+                                                 "end":  "2026-12-14T08:45:00",
+                                                 "status":  "ERRO",
+                                                 "duracaoSeg":  339,
                                                  "urls":  [
-
+                                                              {
+                                                                  "url":  "https://docs.google.com/spreadsheets/d/145_r0ku3FuvDeJ12FM0jP1Ho3mqmNBxXXEjKea1LjUc/edit",
+                                                                  "tipo":  "sheet"
+                                                              }
                                                           ]
                                              },
                                              {
@@ -3523,9 +3526,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-14T08:39:23",
-                                                 "end":  "2026-12-14T08:41:11",
-                                                 "status":  "Indeterminado",
-                                                 "duracaoSeg":  108,
+                                                 "end":  "2026-12-14T08:42:53",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  210,
                                                  "urls":  [
 
                                                           ]
@@ -3829,8 +3832,8 @@
                            "agendamento":  "Diariamente as 11:00",
                            "proximaExecucao":  "2026-12-14T11:00:00",
                            "ultimaExecucaoWindows":  "2026-12-14T08:39:39",
-                           "ultimoResultadoCodigo":  267009,
-                           "ultimoResultadoTexto":  "Em execucao",
+                           "ultimoResultadoCodigo":  0,
+                           "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
@@ -7185,6 +7188,15 @@
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-14T08:45:29",
+                                                 "end":  "2026-12-14T08:45:54",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  25,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-08T15:02:34",
                                                  "end":  "2026-12-08T15:02:58",
@@ -16124,6 +16136,15 @@
                            "tipo":  "Agendada",
                            "historico":  [
                                              {
+                                                 "start":  "2026-12-14T08:39:26",
+                                                 "end":  "2026-12-14T08:45:05",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  339,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
+                                             {
                                                  "start":  "2026-12-11T17:00:02",
                                                  "end":  "2026-12-11T17:03:42",
                                                  "status":  "OK",
@@ -16641,15 +16662,6 @@
                                                  "end":  "2026-10-19T17:03:50",
                                                  "status":  "OK",
                                                  "duracaoSeg":  228,
-                                                 "urls":  [
-
-                                                          ]
-                                             },
-                                             {
-                                                 "start":  "2026-10-18T17:00:02",
-                                                 "end":  "2026-10-18T17:03:37",
-                                                 "status":  "OK",
-                                                 "duracaoSeg":  215,
                                                  "urls":  [
 
                                                           ]
@@ -16672,6 +16684,15 @@
                            "tipo":  "Agendada",
                            "historico":  [
                                              {
+                                                 "start":  "2026-12-14T08:39:26",
+                                                 "end":  "2026-12-14T08:45:05",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  339,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
+                                             {
                                                  "start":  "2026-12-11T17:00:02",
                                                  "end":  "2026-12-11T17:03:42",
                                                  "status":  "OK",
@@ -17189,15 +17210,6 @@
                                                  "end":  "2026-10-19T17:03:50",
                                                  "status":  "OK",
                                                  "duracaoSeg":  228,
-                                                 "urls":  [
-
-                                                          ]
-                                             },
-                                             {
-                                                 "start":  "2026-10-18T17:00:02",
-                                                 "end":  "2026-10-18T17:03:37",
-                                                 "status":  "OK",
-                                                 "duracaoSeg":  215,
                                                  "urls":  [
 
                                                           ]
