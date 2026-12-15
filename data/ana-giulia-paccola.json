@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-15T14:01:58-03:00",
+    "geradoEm":  "2026-12-15T15:00:31-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -7276,14 +7276,23 @@
                                           ],
                            "descricao":  "Rele KPI+CRM, reconstroi e publica toda segunda 14h",
                            "agendamento":  "Ter as 15:00",
-                           "proximaExecucao":  "2026-12-15T15:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-08T15:00:00",
-                           "ultimoResultadoCodigo":  0,
-                           "ultimoResultadoTexto":  "Sucesso",
+                           "proximaExecucao":  "2026-12-22T15:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-15T15:00:00",
+                           "ultimoResultadoCodigo":  267009,
+                           "ultimoResultadoTexto":  "Em execucao",
                            "runsPerdidos":  0,
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-15T15:00:09",
+                                                 "end":  "2026-12-15T15:00:25",
+                                                 "status":  "Indeterminado",
+                                                 "duracaoSeg":  16,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-15T12:39:16",
                                                  "end":  "2026-12-15T12:39:41",
@@ -9639,8 +9648,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-15T14:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-15T13:50:50",
+                           "proximaExecucao":  "2026-12-15T15:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-15T14:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -9648,10 +9657,19 @@
                            "tipo":  "Agendada",
                            "historico":  [
                                              {
-                                                 "start":  "2026-12-15T08:42:31",
-                                                 "end":  "2026-12-15T13:50:01",
+                                                 "start":  "2026-12-15T14:50:03",
+                                                 "end":  "2026-12-15T14:50:03",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  18450,
+                                                 "duracaoSeg":  0,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
+                                             {
+                                                 "start":  "2026-12-15T08:42:31",
+                                                 "end":  "2026-12-15T14:20:01",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  20250,
                                                  "urls":  [
 
                                                           ]
