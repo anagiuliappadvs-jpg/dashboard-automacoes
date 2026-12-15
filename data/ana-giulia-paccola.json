@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-15T15:00:31-03:00",
+    "geradoEm":  "2026-12-15T16:00:27-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -1030,14 +1030,26 @@
                                           ],
                            "descricao":  null,
                            "agendamento":  "Diariamente as 15:30",
-                           "proximaExecucao":  "2026-12-15T15:30:30",
-                           "ultimaExecucaoWindows":  "2026-12-14T15:30:30",
+                           "proximaExecucao":  "2026-12-16T15:30:30",
+                           "ultimaExecucaoWindows":  "2026-12-15T15:30:30",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-15T15:30:01",
+                                                 "end":  "2026-12-15T15:33:39",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  218,
+                                                 "urls":  [
+                                                              {
+                                                                  "url":  "https://docs.google.com/spreadsheets/d/145_r0ku3FuvDeJ12FM0jP1Ho3mqmNBxXXEjKea1LjUc/edit",
+                                                                  "tipo":  "sheet"
+                                                              }
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-14T15:30:01",
                                                  "end":  "2026-12-14T15:34:21",
@@ -7278,17 +7290,17 @@
                            "agendamento":  "Ter as 15:00",
                            "proximaExecucao":  "2026-12-22T15:00:00",
                            "ultimaExecucaoWindows":  "2026-12-15T15:00:00",
-                           "ultimoResultadoCodigo":  267009,
-                           "ultimoResultadoTexto":  "Em execucao",
+                           "ultimoResultadoCodigo":  0,
+                           "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
                                              {
                                                  "start":  "2026-12-15T15:00:09",
-                                                 "end":  "2026-12-15T15:00:25",
-                                                 "status":  "Indeterminado",
-                                                 "duracaoSeg":  16,
+                                                 "end":  "2026-12-15T15:00:31",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  22,
                                                  "urls":  [
 
                                                           ]
@@ -9648,8 +9660,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-15T15:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-15T14:50:50",
+                           "proximaExecucao":  "2026-12-15T16:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-15T15:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -9658,9 +9670,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-15T14:50:03",
-                                                 "end":  "2026-12-15T14:50:03",
+                                                 "end":  "2026-12-15T15:50:00",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  0,
+                                                 "duracaoSeg":  3597,
                                                  "urls":  [
 
                                                           ]
