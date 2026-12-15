@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-15T13:00:29-03:00",
+    "geradoEm":  "2026-12-15T14:01:58-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -23,6 +23,22 @@
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-15T13:26:49",
+                                                 "end":  "2026-12-15T13:28:55",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  126,
+                                                 "urls":  [
+                                                              {
+                                                                  "url":  "https://docs.google.com/presentation/d/18qYHj5NNoVXVuPd9dqvevAI4qaZ0Y5qaAl8pXAD28uU/edit",
+                                                                  "tipo":  "link"
+                                                              },
+                                                              {
+                                                                  "url":  "https://trello.com/c/4RpmeuK8",
+                                                                  "tipo":  "trello"
+                                                              }
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-15T11:20:35",
                                                  "end":  "2026-12-15T11:32:45",
@@ -9623,8 +9639,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-15T13:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-15T12:50:50",
+                           "proximaExecucao":  "2026-12-15T14:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-15T13:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -9633,9 +9649,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-15T08:42:31",
-                                                 "end":  "2026-12-15T12:50:01",
+                                                 "end":  "2026-12-15T13:50:01",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  14850,
+                                                 "duracaoSeg":  18450,
                                                  "urls":  [
 
                                                           ]
