@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-16T19:00:58-03:00",
+    "geradoEm":  "2026-12-17T08:25:51-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -9708,8 +9708,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-16T19:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-16T18:50:50",
+                           "proximaExecucao":  "2026-12-17T08:50:50",
+                           "ultimaExecucaoWindows":  "2026-12-17T08:25:25",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -9717,10 +9717,19 @@
                            "tipo":  "Agendada",
                            "historico":  [
                                              {
-                                                 "start":  "2026-12-16T08:30:48",
-                                                 "end":  "2026-12-16T18:50:00",
+                                                 "start":  "2026-12-17T08:25:08",
+                                                 "end":  "2026-12-17T08:25:08",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  37152,
+                                                 "duracaoSeg":  0,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
+                                             {
+                                                 "start":  "2026-12-16T08:30:48",
+                                                 "end":  "2026-12-16T19:20:00",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  38952,
                                                  "urls":  [
 
                                                           ]
