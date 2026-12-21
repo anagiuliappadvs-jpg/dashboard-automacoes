@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-20T17:04:47-03:00",
+    "geradoEm":  "2026-12-21T08:33:38-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -3648,14 +3648,23 @@
                                           ],
                            "descricao":  null,
                            "agendamento":  "Seg as 08:30",
-                           "proximaExecucao":  "2026-12-21T08:30:30",
-                           "ultimaExecucaoWindows":  "2026-12-14T08:39:39",
-                           "ultimoResultadoCodigo":  0,
-                           "ultimoResultadoTexto":  "Sucesso",
+                           "proximaExecucao":  "2026-12-28T08:30:30",
+                           "ultimaExecucaoWindows":  "2026-12-21T08:30:30",
+                           "ultimoResultadoCodigo":  267009,
+                           "ultimoResultadoTexto":  "Em execucao",
                            "runsPerdidos":  0,
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-21T08:30:02",
+                                                 "end":  "2026-12-21T08:33:03",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  181,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-14T08:39:23",
                                                  "end":  "2026-12-14T08:51:12",
@@ -9475,14 +9484,23 @@
                                           ],
                            "descricao":  "Atualiza o status da Planilha de KPI a partir dos Painéis do Kommo (Closer/Financeiro/Operacional/SDR). Roda 1x por semana, segunda às 08:30 (antes do relatório comercial das 09:00). Também preenche a coluna Campanha e regenera as abas ANÁLISE e BASE.",
                            "agendamento":  "Seg as 08:30",
-                           "proximaExecucao":  "2026-12-21T08:30:30",
-                           "ultimaExecucaoWindows":  "2026-12-14T08:39:39",
-                           "ultimoResultadoCodigo":  0,
-                           "ultimoResultadoTexto":  "Sucesso",
+                           "proximaExecucao":  "2026-12-28T08:30:30",
+                           "ultimaExecucaoWindows":  "2026-12-21T08:30:30",
+                           "ultimoResultadoCodigo":  267009,
+                           "ultimoResultadoTexto":  "Em execucao",
                            "runsPerdidos":  0,
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-21T08:30:22",
+                                                 "end":  "2026-12-21T08:32:39",
+                                                 "status":  "Indeterminado",
+                                                 "duracaoSeg":  137,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-14T08:40:41",
                                                  "end":  "2026-12-14T08:59:25",
@@ -9882,14 +9900,23 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-20T17:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-20T17:02:02",
+                           "proximaExecucao":  "2026-12-21T08:50:50",
+                           "ultimaExecucaoWindows":  "2026-12-21T08:32:32",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-21T08:32:29",
+                                                 "end":  "2026-12-21T08:32:39",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  10,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-20T17:02:32",
                                                  "end":  "2026-12-20T17:02:33",
@@ -16912,8 +16939,8 @@
                            "agendamento":  "Diariamente as 17:00",
                            "proximaExecucao":  "2026-12-21T17:00:00",
                            "ultimaExecucaoWindows":  "2026-12-20T17:00:00",
-                           "ultimoResultadoCodigo":  267009,
-                           "ultimoResultadoTexto":  "Em execucao",
+                           "ultimoResultadoCodigo":  0,
+                           "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
@@ -17458,8 +17485,8 @@
                                           ],
                            "descricao":  "Teste: acrescenta o dia na planilha TESTE ID NOVO (hashtag do cartão x tag). Não altera o relatório oficial. Parar: desativar esta tarefa.",
                            "agendamento":  "Diariamente as 17:10",
-                           "proximaExecucao":  "2026-12-20T17:10:10",
-                           "ultimaExecucaoWindows":  "2026-12-19T17:10:10",
+                           "proximaExecucao":  "2026-12-21T17:10:10",
+                           "ultimaExecucaoWindows":  "2026-12-20T17:10:10",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
