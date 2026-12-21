@@ -42,9 +42,9 @@ function fmtDur(s) {
   return `${Math.round(s/60*10)/10} min`;
 }
 
-function statusBadge(auto) {
+function statusInfo(auto) {
   const ultimo = auto.historico && auto.historico[0];
-  if (auto.tipo === 'Manual') return '<span class="badge man">Manual</span>';
+  if (auto.tipo === 'Manual') return { cls: 'man', label: 'Manual' };
   if (auto.tipo === 'Agendada') {
     const code = auto.ultimoResultadoCodigo;
     let deveriaTerRodado = false, ultimaJanela = null, rodouNaUltimaJanela = false;
@@ -59,77 +59,104 @@ function statusBadge(auto) {
       const ult = new Date(auto.ultimaExecucaoWindows);
       if (ult.getFullYear() > 2000 && ult > new Date(ultimaJanela.getTime() - 2*3600000)) rodouNaUltimaJanela = true;
     }
-    if (code === 0 && (!deveriaTerRodado || rodouNaUltimaJanela)) return '<span class="badge ok">OK</span>';
-    if (code === 0 && deveriaTerRodado && !rodouNaUltimaJanela) return '<span class="badge warn">Atrasada</span>';
+    if (code === 0 && (!deveriaTerRodado || rodouNaUltimaJanela)) return { cls: 'ok', label: 'OK' };
+    if (code === 0 && deveriaTerRodado && !rodouNaUltimaJanela) return { cls: 'warn', label: 'Atrasada' };
     if (code === 267011) {
       // 267011 = "a tarefa ainda nao rodou". Se nunca teve execucao, e uma tarefa NOVA
       // esperando a 1a rodada — nao e falha, nao pintar de vermelho.
       const uw = auto.ultimaExecucaoWindows ? new Date(auto.ultimaExecucaoWindows) : null;
-      if (!uw || uw.getFullYear() < 2000) return '<span class="badge mut">Ainda nao rodou</span>';
-      return '<span class="badge err">Nao executou</span>';
+      if (!uw || uw.getFullYear() < 2000) return { cls: 'mut', label: 'Ainda não rodou' };
+      return { cls: 'err', label: 'Não executou' };
     }
-    if (code === 267009 || code === 0x41301) return '<span class="badge warn">Rodando agora</span>';
+    if (code === 267009 || code === 0x41301) return { cls: 'warn', label: 'Rodando agora' };
     if (code != null && code !== 0) {
       // Falhou no agendamento, mas o log mostra uma execucao OK mais recente que a falha
       // (rodada manualmente depois) -> ja foi recuperada, nao gritar Falha.
       const uw = auto.ultimaExecucaoWindows ? new Date(auto.ultimaExecucaoWindows) : null;
       if (ultimo && ultimo.status === 'OK' && uw && new Date(ultimo.start) > uw) {
-        return '<span class="badge ok" title="Falhou no horario agendado, mas foi refeita manualmente com sucesso">OK (refeita manual)</span>';
+        return { cls: 'ok', label: 'OK (refeita manual)', title: 'Falhou no horário agendado, mas foi refeita manualmente com sucesso' };
       }
-      return '<span class="badge err">Falha</span>';
+      return { cls: 'err', label: 'Falha' };
     }
     if (ultimo) {
       const cls = ultimo.status === 'OK' ? 'ok' : (ultimo.status === 'ERRO' ? 'err' : 'warn');
-      return `<span class="badge ${cls}">${ultimo.status}</span>`;
+      return { cls, label: ultimo.status };
     }
-    return '<span class="badge mut">Sem dados</span>';
+    return { cls: 'mut', label: 'Sem dados' };
   }
   if (ultimo) {
     const cls = ultimo.status === 'OK' ? 'ok' : (ultimo.status === 'ERRO' ? 'err' : 'warn');
-    return `<span class="badge ${cls}">${ultimo.status}</span>`;
+    return { cls, label: ultimo.status };
   }
-  return '<span class="badge mut">Nunca rodou</span>';
+  return { cls: 'mut', label: 'Nunca rodou' };
+}
+
+// ---------- HTML (visual: Kit visual 360, em render/kit/) ----------
+const CHIP_POR_CLS = { ok: 'pos', err: 'neg', warn: 'warn', man: 'vi', mut: '' };
+const RELOGIO_POR_CLS = { ok: 'ok', err: 'vencido', warn: 'perto', man: '', mut: '' };
+const ROTULO_LINK = { doc: 'Doc', sheet: 'Planilha', drive: 'Drive', trello: 'Trello' };
+
+function chip(cls, label, title) {
+  return `<span class="chip ${CHIP_POR_CLS[cls] ?? ''}"${title ? ` title="${htmlEscape(title)}"` : ''}>${htmlEscape(label)}</span>`;
+}
+function statusBadge(auto) {
+  const s = statusInfo(auto);
+  return chip(s.cls, s.label, s.title);
+}
+function statusExec(status) {
+  const cls = status === 'OK' ? 'ok' : (status === 'ERRO' ? 'err' : 'warn');
+  return chip(cls, status);
+}
+// so links http(s): um "javascript:" num log nao vira link clicavel
+function urlSegura(u) {
+  return /^https?:\/\//i.test(String(u || '')) ? htmlEscape(u) : '#';
 }
 
 function linksOfExec(exec) {
-  if (!exec || !exec.urls || exec.urls.length === 0) return '<span style="color:var(--mut);font-size:11px">&mdash;</span>';
+  if (!exec || !exec.urls || exec.urls.length === 0) return '<span class="faint">&mdash;</span>';
   return exec.urls.map(u => {
     const label = { doc: 'Doc', sheet: 'Sheet', drive: 'Drive', trello: 'Trello' }[u.tipo] || 'Link';
-    return `<a href="${htmlEscape(u.url)}" target="_blank" rel="noopener" style="display:inline-block;background:rgba(168,137,92,.15);color:var(--accent-dark);padding:3px 9px;border-radius:3px;margin-right:4px;text-decoration:none;font-size:11px;border:1px solid rgba(168,137,92,.3);font-family:-apple-system,Helvetica,sans-serif;font-weight:600">${label}</a>`;
-  }).join('');
+    return `<a class="chip cy" href="${urlSegura(u.url)}" target="_blank" rel="noopener">${label}</a>`;
+  }).join(' ');
 }
 
 function bigLinksOfExec(exec) {
   if (!exec || !exec.urls || exec.urls.length === 0) return '';
   const tags = exec.urls.map(u => {
-    const label = { doc: '[Doc]', sheet: '[Planilha]', drive: '[Drive]', trello: '[Trello]' }[u.tipo] || '[Link]';
-    return `<a href="${htmlEscape(u.url)}" target="_blank" rel="noopener" style="display:inline-block;background:var(--accent);color:#FFFEF8;padding:7px 14px;border-radius:3px;margin-right:8px;margin-bottom:6px;text-decoration:none;font-size:12px;font-weight:600;font-family:-apple-system,Helvetica,sans-serif;letter-spacing:0.5px;text-transform:uppercase">${label} Abrir</a>`;
+    const label = ROTULO_LINK[u.tipo] || 'Link';
+    return `<a class="btn sm" href="${urlSegura(u.url)}" target="_blank" rel="noopener"><i data-ico="doc"></i>${label} &middot; Abrir</a>`;
   }).join('');
-  return `<div style="margin-top:10px"><div style="color:var(--accent-dark);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-family:-apple-system,Helvetica,sans-serif;font-weight:600">Arquivos da &uacute;ltima execu&ccedil;&atilde;o</div>${tags}</div>`;
+  return `<div class="links"><span class="lt">Arquivos da &uacute;ltima execu&ccedil;&atilde;o</span>${tags}</div>`;
 }
 
 function linksFixosOf(auto) {
   const lf = auto.linksFixos || [];
   if (lf.length === 0) return '';
   const tags = lf.map(l => {
-    const icone = { doc: '[Doc]', sheet: '[Planilha]', drive: '[Drive]', trello: '[Trello]' }[l.tipo] || '[Link]';
-    return `<a href="${htmlEscape(l.url)}" target="_blank" rel="noopener" style="display:inline-block;background:var(--accent);color:#FFFEF8;padding:7px 14px;border-radius:3px;margin-right:8px;margin-bottom:6px;text-decoration:none;font-size:12px;font-weight:600;font-family:-apple-system,Helvetica,sans-serif;letter-spacing:0.5px;text-transform:uppercase">${icone} ${htmlEscape(l.label)}</a>`;
+    const icone = ROTULO_LINK[l.tipo] || 'Link';
+    return `<a class="btn sm primary" href="${urlSegura(l.url)}" target="_blank" rel="noopener"><i data-ico="doc"></i>${icone} &middot; ${htmlEscape(l.label)}</a>`;
   }).join('');
-  return `<div style="margin-top:10px"><div style="color:var(--accent-dark);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-family:-apple-system,Helvetica,sans-serif;font-weight:600">Planilhas relacionadas</div>${tags}</div>`;
+  return `<div class="links"><span class="lt">Planilhas relacionadas</span>${tags}</div>`;
 }
 
-function renderAutomacao(a) {
+function cell(l, v, cls = '') {
+  return `<div class="cell"><div class="l">${l}</div><div class="v${cls ? ' ' + cls : ''}">${v}</div></div>`;
+}
+
+// idx = posicao da automacao no JSON do cliente (minigrafico de execucoes)
+function renderAutomacao(a, idx) {
   const hist = a.historico || [];
   const ultimo = hist[0];
+  const st = statusInfo(a);
   const cellsCore = [
-    `<div class="cell"><div class="l">Agendamento</div><div class="v">${htmlEscape(a.agendamento)}</div></div>`,
-    `<div class="cell"><div class="l">Proxima execucao</div><div class="v">${fmtDt(a.proximaExecucao)}</div></div>`,
-    `<div class="cell"><div class="l">Ultima execucao</div><div class="v">${ultimo ? fmtDt(ultimo.start) : '-'}</div></div>`,
+    cell('Agendamento', htmlEscape(a.agendamento)),
+    cell('Pr&oacute;xima execu&ccedil;&atilde;o', fmtDt(a.proximaExecucao)),
+    cell('&Uacute;ltima execu&ccedil;&atilde;o', ultimo ? fmtDt(ultimo.start) : '-'),
   ];
   if (a.tipo === 'Agendada') {
-    cellsCore.push(`<div class="cell"><div class="l">Resultado</div><div class="v">${htmlEscape(a.ultimoResultadoTexto || '-')}</div></div>`);
+    cellsCore.push(cell('Resultado', htmlEscape(a.ultimoResultadoTexto || '-')));
     if (a.runsPerdidos > 0) {
-      cellsCore.push(`<div class="cell"><div class="l">Execucoes perdidas</div><div class="v" style="color:var(--warn)">${a.runsPerdidos}</div></div>`);
+      cellsCore.push(cell('Execu&ccedil;&otilde;es perdidas', a.runsPerdidos, 'warn-t num'));
     }
   }
 
@@ -137,23 +164,23 @@ function renderAutomacao(a) {
   if (hist.length > 0) {
     const rows = hist.map(h => {
       const f = fmtDtFull(h.start);
-      const cls = h.status === 'OK' ? 'ok' : (h.status === 'ERRO' ? 'err' : 'warn');
-      return `<tr><td>${f.data}</td><td>${f.hora}</td><td>${fmtDur(h.duracaoSeg)}</td><td><span class="badge ${cls}">${h.status}</span></td><td>${linksOfExec(h)}</td></tr>`;
+      return `<tr><td>${f.data}</td><td class="num">${f.hora}</td><td>${fmtDur(h.duracaoSeg)}</td><td>${statusExec(h.status)}</td><td>${linksOfExec(h)}</td></tr>`;
     }).join('');
-    histHtml = `<details><summary>Historico completo (${hist.length} execucao(oes))</summary>
-<table><thead><tr><th>Data</th><th>Hora</th><th>Duracao</th><th>Status</th><th>Arquivos</th></tr></thead><tbody>${rows}</tbody></table></details>`;
+    histHtml = `<details class="hist"><summary>Hist&oacute;rico completo (${hist.length} execu&ccedil;&atilde;o(&otilde;es))</summary>
+<div class="table-wrap"><table class="tb"><thead><tr><th>Data</th><th>Hora</th><th>Dura&ccedil;&atilde;o</th><th>Status</th><th>Arquivos</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
   } else {
-    histHtml = '<div class="empty">Sem historico de execucoes ainda.</div>';
+    histHtml = '<div class="empty">Sem hist&oacute;rico de execu&ccedil;&otilde;es ainda.</div>';
   }
 
-  return `<div class="auto">
-<h2>${htmlEscape(a.nome)} ${statusBadge(a)}</h2>
-${a.descricao ? `<div class="desc">${htmlEscape(a.descricao)}</div>` : ''}
-<div class="grid">${cellsCore.join('')}</div>
+  return `<article class="card c6 auto" data-st="${st.cls}">
+<div class="card-h"><span class="k-clock ${RELOGIO_POR_CLS[st.cls]}" aria-hidden="true"></span><div class="grow"><h3>${htmlEscape(a.nome)}</h3></div>${statusBadge(a)}</div>
+${a.descricao ? `<p class="desc">${htmlEscape(a.descricao)}</p>` : ''}
+<div class="cells">${cellsCore.join('')}</div>
 ${linksFixosOf(a)}
 ${bigLinksOfExec(ultimo)}
+${hist.length > 0 ? `<div class="mini"><span class="faint">Execu&ccedil;&otilde;es &middot; 30 dias</span><div class="spark-auto" data-i="${idx}"></div></div>` : ''}
 ${histHtml}
-</div>`;
+</article>`;
 }
 
 // Organizacao em abas/setores. Cada automacao e mapeada por nome.
@@ -264,113 +291,88 @@ const totalGlobal = ORDEM_SETORES.reduce((acc, s) => acc + porSetor[s].length, 0
 const agora = new Date();
 const agoraStr = `${String(agora.getDate()).padStart(2,'0')}/${String(agora.getMonth()+1).padStart(2,'0')}/${agora.getFullYear()} ${String(agora.getHours()).padStart(2,'0')}:${String(agora.getMinutes()).padStart(2,'0')}`;
 
-const css = `
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
-:root{
-  --bg:#F0EAE0;
-  --bg-texture:radial-gradient(ellipse at top,#F5EFE5 0%,#EBE3D3 100%);
-  --card:#FAF6EE;
-  --card2:#F2EBDD;
-  --ok:#6B8E4E;
-  --err:#A04545;
-  --warn:#B8821F;
-  --mut:#7A6F5F;
-  --txt:#2A2520;
-  --accent:#A8895C;
-  --accent-dark:#8B6F3E;
-  --accent-light:#C5A776;
-  --border:#D4C8B5;
-  --border-strong:#B8A988;
+// ---------- Kit visual (render/kit/) embutido: o index.html continua um arquivo so ----------
+// As bibliotecas (GSAP, Flip, Motion, Three.js) vem da CDN com SRI (render/kit/cdn-*.html).
+const kitDir = join(__dirname, 'kit');
+const lerKit = f => readFileSync(join(kitDir, f), 'utf8').replace(/^\uFEFF/, '');
+const scriptInline = (codigo, modulo) => `<script${modulo ? ' type="module"' : ''}>\n${codigo.replace(/<\/script/gi, '<\\/script')}\n</script>`;
+const kitCss = (lerKit('kit.css') + '\n' + lerKit('painel.css')).replace(/<\/style/gi, '<\\/style');
+const kitHead = lerKit('cdn-head.html');
+const kitBody = [lerKit('cdn-body.html'), scriptInline(lerKit('kit-charts.js')), scriptInline(lerKit('kit-ui.js')), scriptInline(lerKit('kit-3d.js'), true), scriptInline(lerKit('painel.js'))].join('\n');
+
+const pad2 = n => String(n).padStart(2, '0');
+const refDia = `${agora.getFullYear()}-${pad2(agora.getMonth() + 1)}-${pad2(agora.getDate())}`;
+
+// Dados pros graficos (no navegador). So o que JA aparece na pagina: nome, setor, status e
+// data/hora + status de cada execucao. Nada de pessoa/pcId/codigos/fim de execucao.
+const autosCliente = [];
+const idxDe = new Map();
+for (const s of ORDEM_SETORES) for (const a of porSetor[s]) {
+  idxDe.set(a, autosCliente.length);
+  autosCliente.push({ n: a.nome, s, st: statusInfo(a).cls, h: (a.historico || []).map(h => [h.start, h.status]) });
 }
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;
-  background:var(--bg);
-  background-image:var(--bg-texture);
-  background-attachment:fixed;
-  color:var(--txt);
-  padding:32px 24px;
-  line-height:1.6;
-  max-width:1200px;
-  margin-left:auto;
-  margin-right:auto;
+const dadosCliente = JSON.stringify({ ref: refDia, automacoes: autosCliente }).replace(/</g, '\\u003c');
+
+const ICONE_ABA = { Geral: 'dash', Comercial: 'funnel', Operacional: 'cube', Financeiro: 'coin', Marketing: 'chat', RH: 'users', Instagram: 'spark' };
+
+const todas = ORDEM_SETORES.flatMap(s => porSetor[s]);
+const geral = statsHoje(todas);
+const nManuais = todas.filter(a => a.tipo === 'Manual').length;
+
+function kpi({ id, ico, label, valor, fmt = 'n', foot, classe = '' }) {
+  const val = valor == null ? '<div class="val num">&mdash;</div>' : `<div class="val num" data-count="${valor}" data-fmt="${fmt}">${Number(valor).toLocaleString('pt-BR')}</div>`;
+  return `<div class="card c3 kpi ${classe}" data-kpi="${id}"><div class="lbl"><i data-ico="${ico}"></i>${label}</div>${val}<div class="foot">${foot || ''}</div><div class="spark" data-kpi-spark="${id}"></div></div>`;
 }
-.header{margin-bottom:24px}
-.header img.logo{display:block;height:64px;width:auto}
-h1{margin:24px 0 4px 0;font-size:28px;font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-weight:400;color:var(--txt);letter-spacing:0.5px}
-.subt{color:var(--mut);font-size:13px;margin-bottom:24px;font-family:-apple-system,Helvetica,sans-serif;font-style:italic}
-.pessoa{margin:36px 0 24px;padding:12px 0;border-top:1px solid var(--border)}
-.pessoa-title{margin:16px 0 4px 0;font-size:22px;display:flex;align-items:center;gap:14px;font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-weight:600;color:var(--txt)}
-.os-badge{background:var(--accent);color:#FFFEF8;padding:3px 12px;border-radius:2px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;font-family:-apple-system,Helvetica,sans-serif}
-.subt-mini{color:var(--mut);font-size:12px;margin-bottom:16px;font-family:-apple-system,Helvetica,sans-serif;font-style:italic}
-.auto{background:var(--card);border-radius:6px;padding:22px;margin-bottom:14px;border:1px solid var(--border);border-left:4px solid var(--accent);box-shadow:0 1px 3px rgba(168,137,92,.08)}
-.auto h2{margin:0 0 8px 0;font-size:19px;display:flex;align-items:center;gap:10px;font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-weight:600;color:var(--txt)}
-.badge{display:inline-block;padding:3px 11px;border-radius:2px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;font-family:-apple-system,Helvetica,sans-serif}
-.badge.ok{background:rgba(107,142,78,.15);color:var(--ok);border:1px solid rgba(107,142,78,.3)}
-.badge.err{background:rgba(160,69,69,.15);color:var(--err);border:1px solid rgba(160,69,69,.3)}
-.badge.warn{background:rgba(184,130,31,.15);color:var(--warn);border:1px solid rgba(184,130,31,.3)}
-.badge.man{background:rgba(168,137,92,.15);color:var(--accent-dark);border:1px solid rgba(168,137,92,.3)}
-.badge.mut{background:rgba(122,111,95,.12);color:var(--mut);border:1px solid rgba(122,111,95,.25)}
-.desc{color:var(--mut);font-size:13px;margin:4px 0 14px 0;font-family:-apple-system,Helvetica,sans-serif;line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px}
-.cell{background:var(--card2);padding:11px 14px;border-radius:4px;border:1px solid var(--border)}
-.cell .l{color:var(--accent-dark);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;font-family:-apple-system,Helvetica,sans-serif;font-weight:600}
-.cell .v{font-size:14px;font-weight:500;color:var(--txt);font-family:-apple-system,Helvetica,sans-serif}
-details{margin-top:8px}
-summary{cursor:pointer;color:var(--accent-dark);font-size:12px;user-select:none;padding:8px 0;font-family:-apple-system,Helvetica,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.8px}
-summary:hover{color:var(--accent)}
-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;font-family:-apple-system,Helvetica,sans-serif}
-th{text-align:left;color:var(--accent-dark);font-weight:600;padding:9px 8px;border-bottom:2px solid var(--accent);font-size:10px;text-transform:uppercase;letter-spacing:1px}
-td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--txt)}
-tr:last-child td{border-bottom:none}
-.empty{color:var(--mut);font-style:italic;padding:8px 0;font-family:-apple-system,Helvetica,sans-serif}
-.foot{color:var(--mut);font-size:11px;text-align:center;margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-family:-apple-system,Helvetica,sans-serif;font-style:italic;letter-spacing:0.5px}
-a{color:var(--accent-dark)}
-a:hover{color:var(--accent)}
-.tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:2px solid var(--border-strong);margin-bottom:24px}
-.tab{appearance:none;background:transparent;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;padding:12px 18px;font-family:'Montserrat','Helvetica Neue',Arial,sans-serif;font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mut);cursor:pointer;display:flex;align-items:center;gap:8px;transition:color .15s}
-.tab:hover{color:var(--accent-dark)}
-.tab.active{color:var(--accent-dark);border-bottom-color:var(--accent)}
-.tab-count{background:var(--card2);border:1px solid var(--border);color:var(--mut);font-size:10px;padding:1px 7px;border-radius:10px;font-weight:600;font-family:-apple-system,Helvetica,sans-serif}
-.tab.active .tab-count{background:var(--accent);color:#FFFEF8;border-color:var(--accent)}
-.tab-dot{width:7px;height:7px;border-radius:50%;background:var(--err);display:inline-block}
-.panel{display:none;animation:fade .2s ease}
-.panel.active{display:block}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.ig-wrap{position:relative;width:100%;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:var(--card);box-shadow:0 1px 3px rgba(168,137,92,.08)}
-.ig-wrap iframe{display:block;width:100%;height:1500px;border:0}
-.ig-note{color:var(--mut);font-size:12px;margin-top:10px;font-family:-apple-system,Helvetica,sans-serif;font-style:italic}
-`;
 
-const banner = `<div style="background:rgba(168,137,92,.10);border:1px solid var(--accent);border-left:4px solid var(--accent);border-radius:4px;padding:12px 16px;margin-bottom:28px;color:var(--accent-dark);font-size:13px;font-family:-apple-system,Helvetica,sans-serif;font-style:italic">Esta &eacute; a vers&atilde;o p&uacute;blica do dashboard. Detalhes sens&iacute;veis (nomes de clientes etc.) ficam apenas na vers&atilde;o local de cada PC.</div>`;
+const RANK = { err: 0, warn: 1, ok: 2, mut: 3, man: 4 };
+const saudeHtml = ORDEM_SETORES.flatMap(s => porSetor[s].map(a => ({ a, s, st: statusInfo(a) })))
+  .sort((x, y) => (RANK[x.st.cls] - RANK[y.st.cls]) || x.a.nome.localeCompare(y.a.nome))
+  .map(({ a, s, st }) => {
+    const ultimo = (a.historico || [])[0];
+    return `<div class="li" data-st="${st.cls}"><span class="k-clock ${RELOGIO_POR_CLS[st.cls]}" aria-hidden="true"></span><div class="grow"><div class="t">${htmlEscape(a.nome)}</div><div class="s">${htmlEscape(s)} &middot; &uacute;ltima: ${ultimo ? fmtDt(ultimo.start) : '-'} &middot; pr&oacute;xima: ${fmtDt(a.proximaExecucao)}</div></div>${chip(st.cls, st.label, st.title)}</div>`;
+  }).join('\n');
 
-const header = `<header class="header">
-  <img class="logo" src="assets/logo-paccola.png" alt="Paccola &amp; Pelegrini Advogados Associados">
-</header>`;
+const visaoGeral = `<section class="panel" data-panel="Geral" aria-label="Vis&atilde;o geral">
+<div class="grid">
+${kpi({ id: 'total', ico: 'list', label: 'Automa&ccedil;&otilde;es monitoradas', valor: totalGlobal, foot: `<span>${totalGlobal - nManuais} agendada(s) &middot; ${nManuais} manual(is)</span>` })}
+${kpi({ id: 'okHoje', ico: 'check', label: 'Rodaram OK hoje', valor: geral.okHoje, foot: `<span>de ${totalGlobal} automa&ccedil;&otilde;es</span>` })}
+${kpi({ id: 'falhasHoje', ico: 'alert', label: 'Falhas hoje', valor: geral.falhasHoje, foot: geral.falhasHoje > 0 ? '<span class="chip neg">verificar</span>' : '<span class="chip pos">tudo certo</span>' })}
+${kpi({ id: 'taxa30', ico: 'target', label: 'Taxa de sucesso &middot; 30 dias', valor: null, foot: '<span>execu&ccedil;&otilde;es OK</span>' })}
+<div class="card c8"><div class="card-h"><h3>Sucessos &times; falhas por m&ecirc;s</h3><span class="sub">execu&ccedil;&otilde;es registradas nos logs</span><div class="grow"></div><div class="seg" id="segMes"><button type="button" data-v="3d" disabled>Torres 3D</button><button type="button" class="on" data-v="2d">Colunas</button></div></div><div id="gMes" class="chart"></div></div>
+<div class="card c4"><div class="card-h"><h3>Situa&ccedil;&atilde;o atual</h3><span class="sub">status de cada automa&ccedil;&atilde;o</span></div><div id="gStatus" class="chart"></div><div class="legend" id="lgStatus" style="margin-top:12px;justify-content:center"></div></div>
+<div class="card c8"><div class="card-h"><h3>Execu&ccedil;&otilde;es por dia</h3><span class="sub">cada quadrado &eacute; um dia</span></div><div id="gDias" class="chart"></div><div class="calor-leg"><span>menos</span><i style="background:var(--cyan);opacity:.25"></i><i style="background:var(--cyan);opacity:.55"></i><i style="background:var(--cyan)"></i><span>mais</span><span style="margin-left:12px"><i style="background:var(--neg);vertical-align:-2px"></i> dia com falha</span></div></div>
+<div class="card c4"><div class="card-h"><h3>Taxa de sucesso</h3><span class="sub">&uacute;ltimos 30 dias</span></div><div id="gTaxa"></div><div class="card-h" style="margin:18px 0 0"><h3>Mais executadas</h3><span class="sub">30 dias</span></div><div id="gTop"></div></div>
+<div class="card saude"><div class="card-h"><h3>Sa&uacute;de das automa&ccedil;&otilde;es</h3><span class="sub">problemas primeiro</span><div class="grow"></div><div class="seg" id="segSaude"><button type="button" class="on" data-v="todas">Todas</button><button type="button" data-v="alerta">Com alerta</button></div></div><div class="list" id="listaSaude">
+${saudeHtml}
+</div><div class="empty" id="saudeVazio" hidden>Nenhuma automa&ccedil;&atilde;o com alerta.</div></div>
+</div>
+</section>`;
 
-// Abas: um setor por aba (Comercial..RH) + a aba do Instagram (so painel).
+// Abas: visao geral + um setor por aba (Comercial..RH) + a aba do Instagram (so painel).
 // RH e setor E painel: mostra os cards de automacao de RH e, abaixo, o painel embutido.
 const tabsMeta = [...ORDEM_SETORES.map(s => ({ id: s, label: s })), { id: 'Instagram', label: 'Instagram' }];
 
-const navHtml = tabsMeta.map((t, i) => {
-  let extra = '';
-  if (ORDEM_SETORES.includes(t.id)) {
-    const list = porSetor[t.id] || [];
-    const { falhasHoje } = statsHoje(list);
-    extra = `<span class="tab-count">${list.length}</span>${falhasHoje > 0 ? '<span class="tab-dot" title="Falha hoje"></span>' : ''}`;
-  }
-  return `<button type="button" class="tab${i === 0 ? ' active' : ''}" data-tab="${t.id}">${htmlEscape(t.label)}${extra}</button>`;
-}).join('');
+const navLink = (t, extra = '') => `<a href="#${t.id}" data-tab="${t.id}"><i data-ico="${ICONE_ABA[t.id] || 'dash'}"></i><span>${htmlEscape(t.label)}</span>${extra}</a>`;
+const navHtml = `<i class="nav-glow"></i><h6>Painel</h6>${navLink({ id: 'Geral', label: 'Vis\u00e3o geral' })}<h6>Setores</h6>` +
+  tabsMeta.map(t => {
+    let extra = '';
+    if (ORDEM_SETORES.includes(t.id)) {
+      const list = porSetor[t.id] || [];
+      const { falhasHoje } = statsHoje(list);
+      extra = `<span class="cnt">${list.length}</span>${falhasHoje > 0 ? '<span class="alerta" title="Falha hoje"></span>' : ''}`;
+    }
+    return (t.id === 'Instagram' ? '<h6>Pain&eacute;is</h6>' : '') + navLink(t, extra);
+  }).join('');
 
-function embedHtmlDe(emb, comSubtitle) {
-  return `${comSubtitle ? `<div class="subt-mini"${comSubtitle === 'topo' ? ' style="margin-top:22px"' : ''}>${emb.subtitle}</div>` : ''}
-<div class="ig-wrap"><iframe src="${emb.url}" title="${emb.titulo}" loading="lazy" style="height:${emb.altura || 1500}px"></iframe></div>
-<div class="ig-note">N&atilde;o carregou? <a href="${emb.url}" target="_blank" rel="noopener">${emb.linkLabel}</a></div>`;
+function embedHtmlDe(emb) {
+  return `<div class="card embed" style="margin-top:16px"><div class="card-h"><h3>${emb.titulo}</h3><span class="sub">${emb.subtitle}</span></div>
+<iframe src="${emb.url}" title="${emb.titulo}" loading="lazy" style="height:${emb.altura || 1500}px"></iframe>
+<div class="nota faint">N&atilde;o carregou? <a href="${emb.url}" target="_blank" rel="noopener">${emb.linkLabel}</a></div></div>`;
 }
 
-const panelsHtml = tabsMeta.map((t, i) => {
-  const active = i === 0 ? ' active' : '';
+const farol = (cls, small, b, span) => `<div class="k-farol ${cls}"><i class="luz"></i><small>${small}</small><b class="num">${b}</b><span>${span}</span></div>`;
+
+const panelsHtml = tabsMeta.map(t => {
   const emb = EMBED_POR_ABA[t.id];
   const isSetor = ORDEM_SETORES.includes(t.id);
   let cardsHtml = '';
@@ -378,32 +380,21 @@ const panelsHtml = tabsMeta.map((t, i) => {
     const list = porSetor[t.id] || [];
     if (list.length > 0) {
       const { okHoje, falhasHoje } = statsHoje(list);
-      cardsHtml = `<div class="subt-mini">${list.length} automa&ccedil;&atilde;o(&otilde;es) &middot; ${okHoje} OK hoje &middot; ${falhasHoje} falha(s) hoje</div>\n${list.map(renderAutomacao).join('\n')}`;
+      const sts = list.map(a => statusInfo(a).cls);
+      const nAlerta = sts.filter(c => c === 'err' || c === 'warn').length;
+      cardsHtml = `<div class="sec-h"><h2>${htmlEscape(t.label)}</h2><span class="sub">${list.length} automa&ccedil;&atilde;o(&otilde;es) &middot; ${okHoje} OK hoje &middot; ${falhasHoje} falha(s) hoje</span></div>
+<div class="farois">${farol(sts.includes('err') ? 'r' : nAlerta ? 'y' : '', 'Automa&ccedil;&otilde;es', list.length, nAlerta ? `${nAlerta} com alerta` : 'nenhuma com alerta')}${farol('', 'OK hoje', okHoje, 'execu&ccedil;&atilde;o mais recente do dia')}${farol(falhasHoje > 0 ? 'r' : '', 'Falhas hoje', falhasHoje, falhasHoje > 0 ? 'verificar o hist&oacute;rico' : 'tudo certo')}</div>
+<div class="grid">\n${list.map(a => renderAutomacao(a, idxDe.get(a))).join('\n')}\n</div>`;
     } else if (!emb) {
-      cardsHtml = '<div class="empty">Nenhuma automa&ccedil;&atilde;o neste setor.</div>';
+      cardsHtml = `<div class="sec-h"><h2>${htmlEscape(t.label)}</h2></div><div class="card"><div class="empty">Nenhuma automa&ccedil;&atilde;o neste setor.</div></div>`;
     }
   }
-  const embHtml = emb ? embedHtmlDe(emb, isSetor ? 'topo' : true) : '';
-  return `<div class="panel${active}" data-panel="${t.id}">
+  const embHtml = emb ? (isSetor ? '' : `<div class="sec-h"><h2>${htmlEscape(t.label)}</h2></div>`) + embedHtmlDe(emb) : '';
+  return `<section class="panel" data-panel="${t.id}" aria-label="${htmlEscape(t.label)}">
 ${cardsHtml}
 ${embHtml}
-</div>`;
+</section>`;
 }).join('\n');
-
-const tabScript = `<script>
-(function(){
-  var tabs=document.querySelectorAll('.tab');
-  var panels=document.querySelectorAll('.panel');
-  function activate(id){
-    tabs.forEach(function(t){t.classList.toggle('active', t.getAttribute('data-tab')===id);});
-    panels.forEach(function(p){p.classList.toggle('active', p.getAttribute('data-panel')===id);});
-    if(history.replaceState) history.replaceState(null,'','#'+id);
-  }
-  tabs.forEach(function(t){t.addEventListener('click',function(){activate(t.getAttribute('data-tab'));});});
-  var h=(location.hash||'').replace('#','');
-  if(h && document.querySelector('.tab[data-tab="'+h.replace(/[^A-Za-z]/g,'')+'"]')) activate(h.replace(/[^A-Za-z]/g,''));
-})();
-<\/script>`;
 
 const html = `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
@@ -414,15 +405,26 @@ const html = `<!doctype html>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
-<style>${css}</style></head><body>
-${header}
-<h1>Dashboard de Automa&ccedil;&otilde;es</h1>
-<div class="subt">Atualizado em ${agoraStr} &middot; ${totalGlobal} automa&ccedil;&atilde;o(&otilde;es) ativa(s)</div>
-${banner}
-<nav class="tabs">${navHtml}</nav>
+<script>try{var t=localStorage.getItem('kit-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+${kitHead}
+<style>${kitCss}</style></head><body>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div class="shell" id="app">
+<aside class="side">
+<a class="logo-plate" href="#Geral" data-tab-logo><img src="assets/logo-paccola.png" alt="Paccola &amp; Pelegrini Advogados Associados"></a>
+<nav class="nav" aria-label="Se&ccedil;&otilde;es do painel">${navHtml}</nav>
+<div class="side-foot"><button class="btn icon ghost" id="temaBtn" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro"><i data-ico="sun"></i></button><div class="who"><b>Automa&ccedil;&otilde;es</b><span>${agoraStr}</span></div></div>
+</aside>
+<main class="main">
+<header class="top"><div><div class="crumb">Paccola &amp; Pelegrini</div><h1>Dashboard de Automa&ccedil;&otilde;es</h1><div class="subt">Atualizado em ${agoraStr} &middot; ${totalGlobal} automa&ccedil;&atilde;o(&otilde;es) ativa(s)</div></div></header>
+<div class="insight aviso"><div class="ii"><i data-ico="shield"></i></div><p>Esta &eacute; a vers&atilde;o p&uacute;blica do dashboard. Detalhes sens&iacute;veis (nomes de clientes etc.) ficam apenas na vers&atilde;o local de cada PC.</p></div>
+${visaoGeral}
 ${panelsHtml}
-<div class="foot">Cada PC publica seu pr&oacute;prio snapshot automaticamente &middot; Re-renderizado pelo GitHub Actions a cada push</div>
-${tabScript}
+<div class="rodape">Cada PC publica seu pr&oacute;prio snapshot automaticamente &middot; Re-renderizado pelo GitHub Actions a cada push</div>
+</main>
+</div>
+<script type="application/json" id="painel-dados">${dadosCliente}</script>
+${kitBody}
 </body></html>`;
 
 writeFileSync(outFile, html, 'utf8');

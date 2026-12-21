@@ -1,0 +1,114 @@
+/* Dashboard de Automações · layout montado sobre o Kit visual 360 (kit.css).
+   Só acrescenta o que o kit não tem: logo, abas, células das automações, histórico e mapa de calor diário. */
+
+#app.shell { position: relative; z-index: 1; }
+[data-ico] { display: inline-flex; width: 18px; height: 18px; flex: none; }
+
+/* ---------- barra lateral ---------- */
+.logo-plate { display: block; margin: 0 4px 16px; padding: 12px 14px; border-radius: 16px; background: #FBF8F2; box-shadow: inset 0 0 0 1px rgba(15, 39, 68, .08), 0 12px 30px -18px rgba(0, 0, 0, .6); }
+.logo-plate img { display: block; width: 100%; max-width: 196px; height: auto; margin: 0 auto; }
+.nav a .cnt { margin-left: auto; font: 600 11.5px Lexend, sans-serif; padding: 1px 8px; border-radius: 99px; background: var(--panel-hi); box-shadow: inset 0 0 0 1px var(--line2); color: var(--muted); }
+.nav a.on .cnt { color: var(--text); box-shadow: inset 0 0 0 1px rgba(0, 174, 239, .4); }
+.nav a .alerta { width: 8px; height: 8px; border-radius: 50%; background: var(--neg); box-shadow: 0 0 10px var(--neg); flex: none; }
+.nav a .cnt + .alerta { margin-left: -4px; }
+.side-foot .who span { display: block; }
+.nav.sem-glow .nav-glow { display: none; }
+.nav.sem-glow a.on { background: var(--panel-hi); box-shadow: inset 0 0 0 1px rgba(0, 174, 239, .28); }
+
+/* ---------- topo ---------- */
+.top .crumb { margin-bottom: 2px; }
+.top .subt { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.aviso { margin-bottom: 18px; align-items: center; }
+.aviso .ii { background: color-mix(in srgb, var(--cyan) 14%, transparent); color: var(--cyan); }
+.alertas { margin-bottom: 18px; border-color: color-mix(in srgb, var(--neg) 45%, var(--line)); background: color-mix(in srgb, var(--neg) 9%, var(--panel)); }
+.alertas h3 { color: var(--neg); display: flex; gap: 8px; align-items: center; font-size: 16px; margin-bottom: 8px; }
+.alertas ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+
+/* ---------- abas ---------- */
+.panel { display: none; }
+.panel.on { display: block; }
+.sec-h { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 4px 0 14px; }
+.sec-h h2 { font-size: 22px; }
+.sec-h .sub { color: var(--faint); font-size: 14px; }
+.farois { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
+
+/* ---------- indicadores ---------- */
+.kpi { min-height: 132px; }
+.kpi .val.txt { font-size: clamp(17px, 1.6vw, 21px); }
+.kpi .foot { position: relative; z-index: 1; flex-wrap: wrap; }
+.kpi .spark { top: 16px; bottom: auto; width: 42%; height: 50px; right: 14px; opacity: .85; }
+
+/* ---------- cartão de automação ---------- */
+.auto .card-h { flex-wrap: nowrap; align-items: flex-start; }
+.auto .card-h .grow { min-width: 0; }
+.auto .card-h h3 { font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+.auto .card-h .k-clock { width: 34px; height: 34px; margin-top: -2px; }
+.auto .card-h .k-clock::before { height: 10px; } .auto .card-h .k-clock::after { height: 7px; }
+.auto .card-h .chip { margin-left: auto; }
+.auto .desc { color: var(--muted); font-size: 14px; line-height: 1.5; margin: -4px 0 12px; }
+.cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.cell { padding: 9px 12px; border-radius: 12px; background: var(--panel-hi); box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
+.cell .l { font: 600 10.5px Lexend, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.cell .v { font-weight: 600; font-size: 14px; margin-top: 2px; overflow-wrap: anywhere; }
+.cell .v.warn-t { color: var(--warn); }
+.cell .v.mono { font: 500 11.5px/1.4 ui-monospace, Consolas, monospace; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.links .lt { width: 100%; font: 600 10.5px Lexend, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+a.btn, a.chip { text-decoration: none; }
+a.chip.cy:hover { background: color-mix(in srgb, var(--cyan) 22%, transparent); }
+.mini { display: flex; align-items: center; gap: 12px; margin: 2px 0 6px; font-size: 12.5px; }
+.mini .spark-auto { flex: 1; height: 40px; min-width: 0; }
+.hist summary { cursor: pointer; color: var(--cyan); font-weight: 600; font-size: 13.5px; padding: 8px 0 4px; user-select: none; list-style: none; display: flex; align-items: center; gap: 6px; }
+.hist summary::-webkit-details-marker { display: none; }
+.hist summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .2s; margin-right: 2px; }
+.hist[open] summary::before { transform: rotate(45deg); }
+.hist .table-wrap { max-height: 420px; overflow: auto; margin-top: 6px; }
+.hist .tb { font-size: 13px; }
+.hist .tb th { position: sticky; top: 0; background: var(--panel-solid); z-index: 1; }
+.hist .tb td { padding: 7px 10px; white-space: nowrap; }
+.hist .tb td.msg { white-space: normal; color: var(--muted); min-width: 260px; max-width: 560px; }
+.hist .tb .chip { font-size: 11.5px; padding: 2px 8px; }
+.auto .empty { padding: 10px 0; text-align: left; font-style: italic; }
+
+/* ---------- saúde ---------- */
+.saude .li .chip { flex: none; }
+.saude .li .k-clock { width: 34px; height: 34px; }
+.saude .li .k-clock::before { height: 10px; } .saude .li .k-clock::after { height: 7px; }
+.saude .li .s { white-space: normal; }
+
+/* ---------- gráficos ---------- */
+#gMes { min-height: 240px; }
+#gMes.three-host { height: 320px; }
+#gTaxa { display: flex; flex-direction: column; align-items: center; padding: 4px 0; }
+.calor-leg { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12.5px; color: var(--faint); margin-top: 8px; }
+.calor-leg i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.fallback { width: 100%; font-size: 13px; }
+.fallback td, .fallback th { padding: 5px 8px; }
+
+/* ---------- painéis embutidos ---------- */
+.embed iframe { display: block; width: 100%; border: 0; border-radius: 14px; background: #fff; }
+.embed .nota { font-size: 13px; margin-top: 10px; }
+
+.rodape { color: var(--faint); font-size: 12.5px; text-align: center; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .logo-plate { margin: 0 8px 0 0; padding: 6px 10px; flex: none; border-radius: 12px; }
+  .logo-plate img { width: auto; height: 30px; max-width: none; }
+  .side { gap: 6px; z-index: 20; }
+  .nav a .cnt { margin-left: 6px; }
+  .side-foot .who { display: none; }
+  .main { padding-top: 18px; }
+}
+@media (max-width: 640px) {
+  .auto .card-h { flex-wrap: wrap; }
+  .auto .card-h .chip { margin-left: 44px; }
+  .kpi { min-height: 118px; }
+  .farois { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .farois .k-farol { padding: 12px; }
+  .farois .k-farol b { font-size: 20px; }
+  .farois .k-farol small, .farois .k-farol span { font-size: 11.5px; }
+  .farois .k-farol .luz { top: 12px; right: 12px; width: 8px; height: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-clock, .k-clock::before, .k-clock::after, .k-trail-dot, .k-ticker .k-tk { animation: none !important; }
+}
