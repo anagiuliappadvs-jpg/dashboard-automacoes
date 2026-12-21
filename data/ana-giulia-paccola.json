@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-21T09:00:39-03:00",
+    "geradoEm":  "2026-12-21T10:07:34-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -9029,10 +9029,10 @@
                                           ],
                            "descricao":  null,
                            "agendamento":  "Diariamente as 10:00",
-                           "proximaExecucao":  "2026-12-21T10:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-20T10:09:09",
-                           "ultimoResultadoCodigo":  0,
-                           "ultimoResultadoTexto":  "Sucesso",
+                           "proximaExecucao":  "2026-12-22T10:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-21T10:00:00",
+                           "ultimoResultadoCodigo":  3221225786,
+                           "ultimoResultadoTexto":  "Codigo 3221225786",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
@@ -9909,8 +9909,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-21T09:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-21T08:50:50",
+                           "proximaExecucao":  "2026-12-21T10:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-21T09:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -9918,10 +9918,19 @@
                            "tipo":  "Agendada",
                            "historico":  [
                                              {
-                                                 "start":  "2026-12-21T08:32:29",
-                                                 "end":  "2026-12-21T08:50:07",
+                                                 "start":  "2026-12-21T09:50:03",
+                                                 "end":  "2026-12-21T09:50:03",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  1058,
+                                                 "duracaoSeg":  0,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
+                                             {
+                                                 "start":  "2026-12-21T08:32:29",
+                                                 "end":  "2026-12-21T09:20:01",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  2852,
                                                  "urls":  [
 
                                                           ]
@@ -15152,12 +15161,28 @@
                            "agendamento":  "Seg as 09:00",
                            "proximaExecucao":  "2026-12-28T09:00:00",
                            "ultimaExecucaoWindows":  "2026-12-21T09:00:00",
-                           "ultimoResultadoCodigo":  267009,
-                           "ultimoResultadoTexto":  "Em execucao",
+                           "ultimoResultadoCodigo":  0,
+                           "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-21T09:00:05",
+                                                 "end":  "2026-12-21T09:02:56",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  171,
+                                                 "urls":  [
+                                                              {
+                                                                  "url":  "https://paccolaepelegrini.kommo.com/api/v4/leads",
+                                                                  "tipo":  "link"
+                                                              },
+                                                              {
+                                                                  "url":  "https://docs.google.com/spreadsheets/d/13M__blTQNRew-yn1Nmghf1SLkmoNV88pP3nC4S8cVY4/edit?usp=drivesdk",
+                                                                  "tipo":  "sheet"
+                                                              }
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-14T09:00:03",
                                                  "end":  "2026-12-14T09:02:48",
@@ -16277,8 +16302,8 @@
                                           ],
                            "descricao":  null,
                            "agendamento":  "Seg as 09:20",
-                           "proximaExecucao":  "2026-12-21T09:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-14T09:20:20",
+                           "proximaExecucao":  "2026-12-28T09:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-21T09:20:20",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
