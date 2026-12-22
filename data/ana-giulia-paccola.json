@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-22T14:00:43-03:00",
+    "geradoEm":  "2026-12-22T15:02:24-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -7585,14 +7585,23 @@
                                           ],
                            "descricao":  "Rele KPI+CRM, reconstroi e publica toda segunda 14h",
                            "agendamento":  "Ter as 15:00",
-                           "proximaExecucao":  "2026-12-22T15:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-15T15:00:00",
+                           "proximaExecucao":  "2026-12-29T15:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-22T15:00:00",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-22T15:00:24",
+                                                 "end":  "2026-12-22T15:00:50",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  26,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-22T13:54:00",
                                                  "end":  "2026-12-22T13:54:25",
@@ -10074,8 +10083,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-22T14:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-22T13:50:50",
+                           "proximaExecucao":  "2026-12-22T15:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-22T14:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -10084,9 +10093,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-22T09:09:19",
-                                                 "end":  "2026-12-22T13:50:01",
+                                                 "end":  "2026-12-22T14:50:00",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  16842,
+                                                 "duracaoSeg":  20441,
                                                  "urls":  [
 
                                                           ]
