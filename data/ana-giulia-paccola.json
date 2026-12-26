@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-26T08:47:24-03:00",
+    "geradoEm":  "2026-12-26T15:33:46-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -1102,14 +1102,26 @@
                                           ],
                            "descricao":  null,
                            "agendamento":  "Diariamente as 15:30",
-                           "proximaExecucao":  "2026-12-26T15:30:30",
-                           "ultimaExecucaoWindows":  "2026-12-25T22:30:30",
-                           "ultimoResultadoCodigo":  0,
-                           "ultimoResultadoTexto":  "Sucesso",
+                           "proximaExecucao":  "2026-12-27T15:30:30",
+                           "ultimaExecucaoWindows":  "2026-12-26T15:30:30",
+                           "ultimoResultadoCodigo":  267009,
+                           "ultimoResultadoTexto":  "Em execucao",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-26T15:30:01",
+                                                 "end":  "2026-12-26T15:32:50",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  169,
+                                                 "urls":  [
+                                                              {
+                                                                  "url":  "https://docs.google.com/spreadsheets/d/145_r0ku3FuvDeJ12FM0jP1Ho3mqmNBxXXEjKea1LjUc/edit",
+                                                                  "tipo":  "sheet"
+                                                              }
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-25T22:27:31",
                                                  "end":  "2026-12-25T22:32:29",
@@ -4079,14 +4091,23 @@
                                           ],
                            "descricao":  "Coleta as metricas do Instagram e publica o snapshot no GitHub Pages (diario 11h, recupera se PC estava desligado, roda na bateria).",
                            "agendamento":  "Diariamente as 11:00",
-                           "proximaExecucao":  "2026-12-26T11:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-25T22:30:30",
-                           "ultimoResultadoCodigo":  0,
-                           "ultimoResultadoTexto":  "Sucesso",
+                           "proximaExecucao":  "2026-12-27T11:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-26T15:32:32",
+                           "ultimoResultadoCodigo":  267009,
+                           "ultimoResultadoTexto":  "Em execucao",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-26T15:32:36",
+                                                 "end":  "2026-12-26T15:32:36",
+                                                 "status":  "Indeterminado",
+                                                 "duracaoSeg":  0,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-25T22:31:10",
                                                  "end":  "2026-12-25T22:32:51",
@@ -5868,6 +5889,15 @@
                            "diasIntervalo":  7,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-26T15:32:36",
+                                                 "end":  "2026-12-26T15:32:36",
+                                                 "status":  "Indeterminado",
+                                                 "duracaoSeg":  0,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-25T22:31:10",
                                                  "end":  "2026-12-25T22:32:51",
@@ -8186,17 +8216,17 @@
                            "agendamento":  "Diariamente as 08:40",
                            "proximaExecucao":  "2026-12-27T08:40:40",
                            "ultimaExecucaoWindows":  "2026-12-26T08:40:40",
-                           "ultimoResultadoCodigo":  267009,
-                           "ultimoResultadoTexto":  "Em execucao",
+                           "ultimoResultadoCodigo":  0,
+                           "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
                                              {
                                                  "start":  "2026-12-26T08:40:02",
-                                                 "end":  "2026-12-26T08:44:49",
-                                                 "status":  "Indeterminado",
-                                                 "duracaoSeg":  287,
+                                                 "end":  "2026-12-26T08:47:36",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  454,
                                                  "urls":  [
 
                                                           ]
@@ -9290,10 +9320,10 @@
                                           ],
                            "descricao":  null,
                            "agendamento":  "Diariamente as 10:00",
-                           "proximaExecucao":  "2026-12-26T10:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-25T22:30:30",
-                           "ultimoResultadoCodigo":  0,
-                           "ultimoResultadoTexto":  "Sucesso",
+                           "proximaExecucao":  "2026-12-27T10:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-26T15:32:32",
+                           "ultimoResultadoCodigo":  267009,
+                           "ultimoResultadoTexto":  "Em execucao",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
@@ -10170,14 +10200,23 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-26T08:50:50",
-                           "ultimaExecucaoWindows":  "2026-12-26T08:42:42",
+                           "proximaExecucao":  "2026-12-26T15:50:50",
+                           "ultimaExecucaoWindows":  "2026-12-26T15:32:32",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
                            "diasIntervalo":  1,
                            "tipo":  "Agendada",
                            "historico":  [
+                                             {
+                                                 "start":  "2026-12-26T15:32:33",
+                                                 "end":  "2026-12-26T15:32:59",
+                                                 "status":  "OK",
+                                                 "duracaoSeg":  26,
+                                                 "urls":  [
+
+                                                          ]
+                                             },
                                              {
                                                  "start":  "2026-12-26T08:42:33",
                                                  "end":  "2026-12-26T08:42:33",
@@ -17246,8 +17285,8 @@
                                           ],
                            "descricao":  "Relatorio mensal do tempo de reuniao-\u003efechamento e fechamento-\u003epagamento por vendedor (Julia, Felipe, Lindsey). Roda diariamente 09:00 mas so executa de verdade no 5o dia util do mes, gerando o relatorio do mes anterior. Publica Doc em Drive \u003e Gestao \u003e Relatorios semanais \u003e Comercial.",
                            "agendamento":  "Diariamente as 09:00",
-                           "proximaExecucao":  "2026-12-26T09:00:00",
-                           "ultimaExecucaoWindows":  "2026-12-25T22:30:30",
+                           "proximaExecucao":  "2026-12-27T09:00:00",
+                           "ultimaExecucaoWindows":  "2026-12-26T15:32:32",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
