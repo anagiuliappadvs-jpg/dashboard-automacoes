@@ -2,7 +2,7 @@
     "pcId":  "ana-giulia-paccola",
     "pessoa":  "Ana Giulia Paccola",
     "sistemaOperacional":  "Windows",
-    "geradoEm":  "2026-12-25T23:18:04-03:00",
+    "geradoEm":  "2026-12-26T00:00:32-03:00",
     "automacoes":  [
                        {
                            "nome":  "Apresentação Semanal para as Sócias",
@@ -10161,8 +10161,8 @@
                                           ],
                            "descricao":  "Rede de segurança do KPI: a cada 2 horas confere se a atualização de segunda deu certo. Se deu, não faz nada. Se não deu (internet fora, PC desligado, execução interrompida), dispara a atualização sozinho.",
                            "agendamento":  "Uma vez em 08:50",
-                           "proximaExecucao":  "2026-12-25T23:20:20",
-                           "ultimaExecucaoWindows":  "2026-12-25T22:50:50",
+                           "proximaExecucao":  "2026-12-26T00:20:20",
+                           "ultimaExecucaoWindows":  "2026-12-25T23:50:50",
                            "ultimoResultadoCodigo":  0,
                            "ultimoResultadoTexto":  "Sucesso",
                            "runsPerdidos":  0,
@@ -10171,9 +10171,9 @@
                            "historico":  [
                                              {
                                                  "start":  "2026-12-25T22:29:06",
-                                                 "end":  "2026-12-25T22:50:01",
+                                                 "end":  "2026-12-25T23:50:00",
                                                  "status":  "OK",
-                                                 "duracaoSeg":  1255,
+                                                 "duracaoSeg":  4854,
                                                  "urls":  [
 
                                                           ]
